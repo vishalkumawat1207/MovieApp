@@ -1,4 +1,5 @@
-import 'package:movie_mania/core/utilities/imports.dart';
+
+import '../../core/utilities/imports.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,7 @@ void main() {
 
 class MovieDatabaseApplication extends StatelessWidget {
   const MovieDatabaseApplication({super.key});
+
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,4 @@
-import 'package:movie_mania/core/utilities/imports.dart';
+import '/core/utilities/imports.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

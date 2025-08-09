@@ -1,5 +1,5 @@
-import 'package:movie_mania/core/utilities/imports.dart';
-import 'package:movie_mania/data/local_db/movie_local_db.dart';
+import '/core/utilities/imports.dart';
+import '/data/local_db/movie_local_db.dart';
 
 class MovieApiService {
   final Dio _dio = Dio();

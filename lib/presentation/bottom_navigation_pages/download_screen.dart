@@ -1,4 +1,4 @@
-import 'package:movie_mania/core/utilities/imports.dart';
+import '/core/utilities/imports.dart';
 
 class DownloadsScreen extends StatelessWidget {
   const DownloadsScreen({super.key});

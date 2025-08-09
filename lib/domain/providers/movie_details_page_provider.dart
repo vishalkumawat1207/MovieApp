@@ -1,4 +1,7 @@
-import 'package:movie_mania/core/utilities/imports.dart';
+
+
+import '../../core/utilities/imports.dart';
+import '../../data/models/movie_detail.dart';
 
 class MovieDetailsPageProvider extends ChangeNotifier {
   factory MovieDetailsPageProvider.instance() {

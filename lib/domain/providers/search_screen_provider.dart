@@ -1,4 +1,6 @@
-import 'package:movie_mania/core/utilities/imports.dart';
+
+import '../../core/utilities/imports.dart';
+import '../../data/models/movie.dart';
 
 class SearchScreenProvider extends ChangeNotifier {
   factory SearchScreenProvider.instance() {
