@@ -42,20 +42,32 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       body: Center(
         child: FadeTransition(
           opacity: _animation,
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width / 2,
-            child: Text(
-              AppStrings.appName,
-              style: const TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.bold,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.circle,
+                size: 120,
                 color: Colors.teal,
               ),
-              textAlign: TextAlign.center,
-            ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: MediaQuery.of(context).size.width / 2,
+                child: Text(
+                  AppStrings.appName,
+                  style: const TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.teal,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+
 }
