@@ -1,15 +1,14 @@
 
 import '../../core/utilities/imports.dart';
-import '../../data/models/movie.dart';
 
-class SearchScreenProvider extends ChangeNotifier {
-  factory SearchScreenProvider.instance() {
+class SearchViewModel extends ChangeNotifier {
+  factory SearchViewModel.instance() {
     return _internal;
   }
 
-  SearchScreenProvider.internal();
+  SearchViewModel.internal();
 
-  static final SearchScreenProvider _internal = SearchScreenProvider.internal();
+  static final SearchViewModel _internal = SearchViewModel.internal();
 
   bool isLoading = false;
   List<Movie> searchResults = [];

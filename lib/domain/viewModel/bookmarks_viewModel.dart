@@ -2,16 +2,15 @@
 
 import '../../core/utilities/imports.dart';
 import '../../data/local_db/bookmarks_local_db.dart';
-import '../../data/models/movie_detail.dart';
 
-class BookmarksProvider extends ChangeNotifier {
-  factory BookmarksProvider.instance() {
+class BookmarksViewModel extends ChangeNotifier {
+  factory BookmarksViewModel.instance() {
     return _internal;
   }
 
-  BookmarksProvider.internal();
+  BookmarksViewModel.internal();
 
-  static final BookmarksProvider _internal = BookmarksProvider.internal();
+  static final BookmarksViewModel _internal = BookmarksViewModel.internal();
 
   final List<MovieDetail> _bookmarks = [];
 

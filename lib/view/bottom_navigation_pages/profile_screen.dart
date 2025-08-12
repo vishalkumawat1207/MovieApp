@@ -8,7 +8,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: Text(AppStrings.profile),
         backgroundColor: Colors.transparent,
         centerTitle: true,
       ),
@@ -30,21 +30,21 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const Divider(color: Colors.white54, height: 32),
-          _buildListTile(Icons.bookmark, 'Bookmarks', () {
+          _buildListTile(Icons.bookmark, AppStrings.bookmark, () {
             Navigator.pushReplacementNamed(context, '/bookmarks');
           }),
-          _buildListTile(Icons.download, 'Downloads', () {}),
+          _buildListTile(Icons.download, AppStrings.downloads, () {}),
           _buildListTile(Icons.brightness_6, 'Dark Theme', () {
             // Theme toggle logic
           }),
-          _buildListTile(Icons.info, 'App Version', () {
+          _buildListTile(Icons.info, AppStrings.appVersion, () {
             showAboutDialog(
               context: context,
               applicationName: AppStrings.appName,
-              applicationVersion: '1.0.0',
+              applicationVersion: AppStrings.version,
             );
           }),
-          _buildListTile(Icons.logout, 'Logout', () {
+          _buildListTile(Icons.logout, AppStrings.logout, () {
             // Logout logic
           }),
         ],

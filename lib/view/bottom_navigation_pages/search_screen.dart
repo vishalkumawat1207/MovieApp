@@ -8,35 +8,35 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  final TextEditingController _controller = TextEditingController();
-  final MovieApiService _apiService = MovieApiService();
-  Timer? _debounce;
-  SearchScreenProvider provider = SearchScreenProvider.instance();
+  final TextEditingController _textEditController = TextEditingController();
+  final DioApiService _movieApiService = DioApiService();
+  Timer? _timer;
+  SearchViewModel searchProvider = SearchViewModel.instance();
 
-  void _onSearchChanged(String query) {
-    if (_debounce?.isActive ?? false) _debounce?.cancel();
+  void _onSearchResultChanged(String query) {
+    if (_timer?.isActive ?? false) _timer?.cancel();
 
-    _debounce = Timer(const Duration(milliseconds: 500), () async {
+    _timer = Timer(const Duration(milliseconds: 500), () async {
       if (query.trim().isNotEmpty) {
-        provider.setIsLoading(true);
+        searchProvider.setIsLoading(true);
         try {
-          final results = await _apiService.searchMovies(query.trim());
-          provider.setIsLoading(false);
-          provider.setSearchResults(results);
+          final results = await _movieApiService.searchMovies(query.trim());
+          searchProvider.setIsLoading(false);
+          searchProvider.setSearchResults(results);
         } catch (e) {
-          provider.setIsLoading(false);
+          searchProvider.setIsLoading(false);
           debugPrint('Search error: $e');
         }
       } else {
-        SearchScreenProvider.instance().setSearchResults([]);
+        SearchViewModel.instance().setSearchResults([]);
       }
     });
   }
 
   @override
   void dispose() {
-    _debounce?.cancel();
-    _controller.dispose();
+    _timer?.cancel();
+    _textEditController.dispose();
     super.dispose();
   }
 
@@ -50,12 +50,12 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(12),
-        child: Consumer<SearchScreenProvider>(
+        child: Consumer<SearchViewModel>(
           builder: (context, searchScreenProvider, child) => Column(
             children: [
               TextField(
-                controller: _controller,
-                onChanged: _onSearchChanged,
+                controller: _textEditController,
+                onChanged: _onSearchResultChanged,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Search for a movie...',

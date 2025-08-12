@@ -1,7 +1,7 @@
 import '/core/utilities/imports.dart';
 import '/data/local_db/movie_local_db.dart';
 
-class MovieApiService {
+class DioApiService {
   final Dio _dio = Dio();
   final String _apiKey = 'fc0f7d7d960da37a3ff3cd7222c71964';
   final String _baseUrl = 'https://api.themoviedb.org/3';
@@ -42,29 +42,6 @@ class MovieApiService {
     });
     return MovieDetail.fromJson(response.data);
   }
-
-  // Future<MovieDetail> fetchDetail(int id) async {
-  //   try {
-  //     final response = await _dio.get('$_baseUrl/movie/$id', queryParameters: {
-  //       'api_key': _apiKey,
-  //     });
-  //
-  //     final detail = MovieDetail.fromJson(response.data);
-  //
-  //     // Insert to DB
-  //     await MovieLocalDb.insertMovieDetail(detail);
-  //
-  //     return detail;
-  //   } catch (_) {
-  //     // Fetch from local DB
-  //     final cachedDetail = await MovieLocalDb.fetchMovieDetail(id);
-  //     if (cachedDetail != null) {
-  //       return cachedDetail;
-  //     } else {
-  //       throw Exception('Movie detail not available offline.');
-  //     }
-  //   }
-  // }
 
   Future<List<Video>> fetchVideos(int id) async {
     // final path = isSeries ? '/tv/$id/videos' : '/movie/$id/videos';

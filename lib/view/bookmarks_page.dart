@@ -5,7 +5,7 @@ class BookmarksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bookmarks = context.watch<BookmarksProvider>().bookmarks;
+    final bookmarks = context.watch<BookmarksViewModel>().bookmarks;
 
     if (bookmarks.isEmpty) {
       return const Scaffold(
@@ -19,7 +19,7 @@ class BookmarksPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Bookmarks'),
+        title: Text(AppStrings.bookmark),
         backgroundColor: Colors.transparent,
       ),
       body: ListView.builder(
@@ -44,7 +44,7 @@ class BookmarksPage extends StatelessWidget {
             trailing: IconButton(
               icon: const Icon(Icons.bookmark_remove, color: Colors.amber),
               onPressed: () {
-                context.read<BookmarksProvider>().toggleBookmark(movie);
+                context.read<BookmarksViewModel>().toggleBookmark(movie);
               },
             ),
             onTap: () => () {},

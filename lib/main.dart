@@ -6,13 +6,13 @@ void main() {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => HomeScreenProvider.instance()),
-        ChangeNotifierProvider(create: (context) => MovieDetailsPageProvider.instance()),
+        ChangeNotifierProvider(create: (context) => HomeViewModel.instance()),
+        ChangeNotifierProvider(create: (context) => MovieDetailsViewModel.instance()),
         ChangeNotifierProvider(create: (context) => ThemeProvider.instance()),
-        ChangeNotifierProvider(create: (context) => DownloadScreenProvider.instance()),
-        ChangeNotifierProvider(create: (context) => ProfileScreenProvider.instance()),
-        ChangeNotifierProvider(create: (context) => SearchScreenProvider.instance()),
-        ChangeNotifierProvider(create: (context) => BookmarksProvider.instance()),
+        ChangeNotifierProvider(create: (context) => DownloadViewModel.instance()),
+        ChangeNotifierProvider(create: (context) => ProfileViewModel.instance()),
+        ChangeNotifierProvider(create: (context) => SearchViewModel.instance()),
+        ChangeNotifierProvider(create: (context) => BookmarksViewModel.instance()),
       ],
       child: const MovieDatabaseApplication(),
     ),

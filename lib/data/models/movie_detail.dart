@@ -32,7 +32,6 @@ class MovieDetail {
   factory MovieDetail.fromJson(Map<String, dynamic> json) {
     return MovieDetail(
       id: json['id'],
-      // ✅ Make sure the API response has this
       title: json['title'] ?? json['name'] ?? '',
       posterPath: json['poster_path'] ?? '',
       overview: json['overview'] ?? '',

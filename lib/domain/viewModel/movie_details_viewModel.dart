@@ -3,14 +3,14 @@
 import '../../core/utilities/imports.dart';
 import '../../data/models/movie_detail.dart';
 
-class MovieDetailsPageProvider extends ChangeNotifier {
-  factory MovieDetailsPageProvider.instance() {
+class MovieDetailsViewModel extends ChangeNotifier {
+  factory MovieDetailsViewModel.instance() {
     return _internal;
   }
 
-  MovieDetailsPageProvider.internal();
+  MovieDetailsViewModel.internal();
 
-  static final MovieDetailsPageProvider _internal = MovieDetailsPageProvider.internal();
+  static final MovieDetailsViewModel _internal = MovieDetailsViewModel.internal();
 
   List<MovieDetail> bookmarks = [];
 

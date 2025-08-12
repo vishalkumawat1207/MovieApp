@@ -23,7 +23,7 @@ class _MovieDetailsPageState extends State<MovieDetailsPage> {
   @override
   void initState() {
     super.initState();
-    final service = MovieApiService();
+    final service = DioApiService();
     final id = widget.movie.id;
     _detailFuture = service.fetchDetail(id);
     _videosFuture = service.fetchVideos(id);
@@ -104,7 +104,7 @@ class _MovieDetailsPageState extends State<MovieDetailsPage> {
                     '${detail.year} • ${widget.isSeries ? "${detail.seasons} seasons" : detail.runtimeText}',
                     style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 16),
-                Consumer2<MovieDetailsPageProvider, BookmarksProvider>(
+                Consumer2<MovieDetailsViewModel, BookmarksViewModel>(
                   builder: (context, provider, bookmarksProvider, child) {
                     final isMovieBookmarked = bookmarksProvider.isBookmarked(detail.id);
                     return Row(

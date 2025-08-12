@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    final service = MovieApiService();
+    final service = DioApiService();
     _trendingMovies = service.fetchTrendingMovies();
     _nowPlayingMovies = service.fetchNowPlayingMovies();
     _carouselController = PageController(viewportFraction: 0.85);
@@ -46,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
       const ProfileScreen(),
     ]);
 
-    return Consumer<HomeScreenProvider>(
+    return Consumer<HomeViewModel>(
       builder: (context, homeScreenProvider, child) => Scaffold(
         body: _pages[homeScreenProvider.currentIndex],
         bottomNavigationBar: BottomNavigationBar(
@@ -57,11 +57,11 @@ class _HomeScreenState extends State<HomeScreen> {
           onTap: (index) {
             homeScreenProvider.incrementIndex(index);
           },
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-            BottomNavigationBarItem(icon: Icon(Icons.bookmarks_outlined), label: 'Bookmark'),
-            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          items:  [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: AppStrings.home),
+            BottomNavigationBarItem(icon: Icon(Icons.search), label: AppStrings.search),
+            BottomNavigationBarItem(icon: Icon(Icons.bookmarks_outlined), label: AppStrings.bookmark),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: AppStrings.profile),
           ],
         ),
       ),
